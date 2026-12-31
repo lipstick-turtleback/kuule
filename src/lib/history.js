@@ -42,7 +42,7 @@ export function exportText(entry) {
     new Blob([content + "\n"], { type: "text/plain;charset=utf-8" }),
   );
   link.download =
-    "Kuule-" +
+    "Kuules-" +
     new Date(entry.id).toISOString().slice(0, 19).replaceAll(":", "-") +
     ".txt";
   link.click();

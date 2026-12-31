@@ -1,12 +1,13 @@
 <p align="center">
   <img src="public/icon-192.png" width="84" alt="">
 </p>
-<h1 align="center">Kuule</h1>
+<h1 align="center">Kuules</h1>
 <p align="center">
   <strong>Live, offline speech-to-text in 75 languages and script variants.</strong><br>
   Powered by <a href="https://github.com/dkaraush/tinyasr">TinyASR</a>. Audio stays on your device.
 </p>
 <p align="center">
+  <a href="https://kuules.vercel.app/"><strong>Open kuules.vercel.app</strong></a> ·
   <a href="#record-a-conversation">Get started</a> ·
   <a href="#languages">Languages</a> ·
   <a href="#technical-specifications">Specs</a> ·
@@ -19,20 +20,20 @@
   <img src="docs/transcript.png" width="30%" alt="Saved transcript with copy and text export controls">
 </p>
 
-Kuule is an installable web app for transcribing conversations on a phone or computer. Download a language pack once, then record in airplane mode. Search your transcripts, copy the words or export a timestamped text file. No account or API key is required.
+Kuules is an installable web app for transcribing conversations on a phone or computer. Download a language pack once, then record in airplane mode. Search your transcripts, copy the words or export a timestamped text file. No account or API key is required.
 
 ## Record a conversation
 
-1. Open Kuule over HTTPS. To install it on iPhone, choose **Share → Add to Home Screen** in Safari. In Chrome on Android, choose **Install app** or **Add to Home screen**.
-2. Open the installed app, select the spoken language and tap **Download**. Wait for **Ready offline**. To verify, close and reopen Kuule in airplane mode.
-3. Tap **Start recording**, allow microphone access and keep Kuule in the foreground. Tap **Stop recording** to finish the transcript.
+1. Open [kuules.vercel.app](https://kuules.vercel.app/). To install it on iPhone, choose **Share → Add to Home Screen** in Safari. In Chrome on Android, choose **Install app** or **Add to Home screen**.
+2. Open the installed app, select the spoken language and tap **Download**. Wait for **Ready offline**. To verify, close and reopen Kuules in airplane mode.
+3. Tap **Start recording**, allow microphone access and keep Kuules in the foreground. Tap **Stop recording** to finish the transcript.
 4. Open **History** to search, copy, export or delete a conversation.
 
-Choose one language per conversation. Kuule does not identify speakers. Locking the screen or switching apps may interrupt capture and lose unfinished words.
+Choose one language per conversation. Kuules does not identify speakers. Locking the screen or switching apps may interrupt capture and lose unfinished words.
 
 ## Languages
 
-[The TinyASR catalog](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models) covers 75 languages and script variants. Kuule offers **94 selections across 37 packs**, including Arabic dialects, both Chinese scripts and Japanese kana modes. Languages in the same pack share a download.
+[The TinyASR catalog](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models) covers 75 languages and script variants. Kuules offers **94 selections across 37 packs**, including Arabic dialects, both Chinese scripts and Japanese kana modes. Languages in the same pack share a download.
 
 <details>
 <summary>Browse languages and writing systems</summary>
@@ -48,9 +49,9 @@ See the [picker labels](src/lib/languages.js) and [pack sizes, language IDs and 
 
 ## Privacy and storage
 
-Kuule processes microphone audio in memory and discards it after recognition. It stores completed phrases in this browser’s IndexedDB. History has no cloud sync or app-level encryption. **Export important transcripts** before clearing site data, changing domains or moving devices. Browsers can evict stored data, and an installed app may have separate storage.
+Kuules processes microphone audio in memory and discards it after recognition. It stores completed phrases in this browser’s IndexedDB. History has no cloud sync or app-level encryption. **Export important transcripts** before clearing site data, changing domains or moving devices. Browsers can evict stored data, and an installed app may have separate storage.
 
-All 41 model files are [stored in this repository](public/models) and served from the same origin as Kuule. The browser only requests the selected speech pack and the shared voice detector. The host can see the requested filenames and network metadata. Audio and transcripts stay on the device.
+All 41 model files are [stored in this repository](public/models) and served from the same origin as Kuules. The browser only requests the selected speech pack and the shared voice detector. The host can see the requested filenames and network metadata. Audio and transcripts stay on the device.
 
 ## Deploy to Vercel
 
@@ -60,7 +61,7 @@ All 41 model files are [stored in this repository](public/models) and served fro
 
 [vercel.json](vercel.json) configures Vite, `npm ci`, `npm run build` and the static output directory `dist/`. No environment variables, functions or database are needed.
 
-Open the production HTTPS URL and test a pack in airplane mode. Use a stable domain for regular recording. Preview URLs have separate storage.
+The production site is [kuules.vercel.app](https://kuules.vercel.app/). For your own deployment, open the HTTPS domain assigned by Vercel and test a pack in airplane mode. Keep using the same domain for recordings. Each preview or custom domain has separate transcripts and model downloads.
 
 For other static hosts, serve all of `dist/` over HTTPS at the root or a subdirectory ending in `/`. Preserve the compressed bytes of `models/*.bin` without setting `Content-Encoding: gzip`. The worker decompresses them itself.
 
@@ -92,7 +93,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The check builds Kuule and runs Chromium with a simulated microphone using [Lausu’s English sample](test/english.wav). It checks offline recognition, search, export, deletion, language switching and microphone denial. Set `CHROMIUM_PATH` to use an installed Chromium executable.
+The check builds Kuules and runs Chromium with a simulated microphone using [Lausu’s English sample](test/english.wav). It checks offline recognition, search, export, deletion, language switching and microphone denial. Set `CHROMIUM_PATH` to use an installed Chromium executable.
 
 - The browser test checks that all requested models come from the preview server and that French and German share a single download.
 - `SHOTS=1 npm test` refreshes the README screenshots from the production build.
@@ -100,7 +101,7 @@ The check builds Kuule and runs Chromium with a simulated microphone using [Laus
 
 ### Model inventory
 
-The [catalog](src/lib/packs.json) maps language IDs to 37 speech packs. The remaining files are the shared Silero detector, the alternate English/Persian pack, TinyLID and TinyPar. Kuule uses the dedicated Persian model. The alternate pack, language identification and paragraph formatting models are available on the host but unused by the current UI.
+The [catalog](src/lib/packs.json) maps language IDs to 37 speech packs. The remaining files are the shared Silero detector, the alternate English/Persian pack, TinyLID and TinyPar. Kuules uses the dedicated Persian model. The alternate pack, language identification and paragraph formatting models are available on the host but unused by the current UI.
 
 Model files retain their original compressed bytes with the final `.gz` suffix changed to `.bin`. The build verifies each size and SHA-256 digest before copying the files to `dist/models/`. The service worker excludes this directory from the initial app download.
 

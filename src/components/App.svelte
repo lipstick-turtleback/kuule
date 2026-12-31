@@ -268,7 +268,7 @@
 {/snippet}
 <div class="app">
   <header class="column row">
-    <button class="plain brand" disabled={live} onclick={home}>Kuule</button>
+    <button class="plain brand" disabled={live} onclick={home}>Kuules</button>
     <div class="grow"></div>
     {#if page === "home" && !entry}
       <select
@@ -397,7 +397,7 @@
             >
               {@render icon("stop")}Stop recording
             </button>
-            <small>Keep Kuule open while recording.</small>
+            <small>Keep Kuules open while recording.</small>
           {:else if entry}
             {#if page === "home" && saved && !error}<small role="status">
                 Saved to history on this device
@@ -446,7 +446,7 @@
                   install = null;
                 }}
               >
-                Install Kuule
+                Install Kuules
               </button>
             {:else}<details>
                 <summary>How to install</summary>
@@ -457,9 +457,9 @@
                 </p>
               </details>{/if}
             <details>
-              <summary>About Kuule</summary>
+              <summary>About Kuules</summary>
               <p>
-                Kuule uses <a href="https://github.com/dkaraush/tinyasr">
+                Kuules uses <a href="https://github.com/dkaraush/tinyasr">
                   TinyASR
                 </a> for offline transcription in 75 languages and script variants.
                 Choose one language per conversation. All models download directly

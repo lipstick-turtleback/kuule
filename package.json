@@ -1,5 +1,5 @@
 {
-  "name": "kuule",
+  "name": "kuules",
   "private": true,
   "type": "module",
   "scripts": {
@@ -23,6 +23,7 @@
     "node": "24.x || 26.x"
   },
   "description": "Offline speech-to-text in 75 languages and script variants with TinyASR. Transcribe live, search local history and export timestamped text.",
+  "homepage": "https://kuules.vercel.app/",
   "repository": "github:lipstick-turtleback/kuule",
   "keywords": [
     "speech-to-text",

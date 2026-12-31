@@ -31,6 +31,8 @@ try {
   });
   await page.goto(base);
   await page.getByText(/Download English/).waitFor();
+  assert.equal(await page.title(), "Kuules – Offline transcripts");
+  await page.getByRole("button", { name: "Kuules", exact: true }).waitFor();
   const labels = await page.locator("option").allTextContents();
   assert.equal(labels.length, 94);
   assert.equal(new Set(labels).size, labels.length);
@@ -72,7 +74,9 @@ try {
   await click(/Hello/i);
   const download = page.waitForEvent("download");
   await click("Export .txt");
-  const text = readFileSync(await (await download).path(), "utf8");
+  const exported = await download;
+  assert.match(exported.suggestedFilename(), /^Kuules-.*\.txt$/);
+  const text = readFileSync(await exported.path(), "utf8");
   console.log(text);
   assert.match(text, /\[00:0\d\] Hello.*Hugh.*text aloud/i);
   page.once("dialog", (d) => d.accept());

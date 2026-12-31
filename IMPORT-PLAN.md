@@ -1,4 +1,6 @@
-# Offline conversation transcripts
+# Kuules — original import plan
+
+[Open Kuules](https://kuules.vercel.app/) · [Current setup and model inventory](README.md)
 
 Use Lausu's Svelte/Vite PWA structure and TinyASR's prebuilt browser engine. Start with foreground microphone recording, live text, a local transcript history and text export. Keep audio only in the processing queue by default.
 
@@ -17,7 +19,7 @@ The example model plus VAD totals 35,337,796 compressed bytes (33.7 MiB), separa
 ## Adapt from ../lausu
 
 - Use src/web/lib/store.js for resumable, hash-checked Cache Storage downloads. Generate a catalog with each compressed file's name, size and SHA-256. Serve gzip files as binary assets without HTTP content encoding so the stored bytes match the catalog. Decompress once in the worker before loading. Keep shared VAD while any pack needs it.
-- Pair src/web/service-worker.js with build/offline-page.js. Remove phonon and enginePackage references. Precache the HTML, JS, CSS, worker, worklet, WASM, icons and manifest. Exclude models from the shell list. Namespace cache names and cleanup for web-asr.
+- Pair src/web/service-worker.js with build/offline-page.js. Remove phonon and enginePackage references. Precache the HTML, JS, CSS, worker, worklet, WASM, icons and manifest. Exclude models from the shell list. Keep the original `kuule-` cache prefix for compatibility.
 - Adapt src/web/public/manifest.webmanifest, components/InstallOffer.svelte, Download.svelte, Settings.svelte and state/downloads.svelte.js under src/web. Replace voice and playback state with recording and history. Retain Lausu's MIT notice. Skip its TTS engine, API, CLI and generated site.
 - Show offline readiness only after the shell is installed and the selected files load from local storage. Check again at startup and offer repair for missing files.
 
