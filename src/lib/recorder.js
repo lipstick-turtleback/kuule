@@ -1,18 +1,6 @@
 import { openStore, namesIn, kept, download, read } from "./store.js";
-export const languages = {
-  en: "English",
-  ru: "Русский",
-  uk: "Українська",
-  fi: "Suomi",
-  hu: "Magyar",
-  et: "Eesti",
-};
 const filesFor = (lang) =>
-  __MODELS__.filter(
-    (file) =>
-      file.name.startsWith("silero") ||
-      file.name.split(".")[0].split("-").includes(lang),
-  );
+  __MODELS__.filter((file) => !file.langs || file.langs.includes(lang));
 export async function missing(lang) {
   const names = await namesIn(await openStore());
   return filesFor(lang).reduce((n, f) => n + f.size - kept(names, f), 0);
@@ -21,7 +9,7 @@ export async function prepare(lang, progress, signal) {
   const store = await openStore();
   const files = filesFor(lang);
   for (const file of files)
-    await download(store, file, "./models/" + file.name, {
+    await download(store, file, file.url, {
       signal,
       onBytes: progress,
     });

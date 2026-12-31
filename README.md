@@ -1,29 +1,103 @@
-# Kuule
+<p align="center">
+  <img src="public/icon-192.png" width="84" alt="">
+</p>
+<h1 align="center">Kuule</h1>
+<p align="center">
+  <strong>Live, offline speech-to-text in 75 languages and script variants.</strong><br>
+  Powered by <a href="https://github.com/dkaraush/tinyasr">TinyASR</a>. Audio stays on your device.
+</p>
+<p align="center">
+  <a href="#record-a-conversation">Get started</a> ·
+  <a href="#languages">Languages</a> ·
+  <a href="#technical-specifications">Specs</a> ·
+  <a href="#deploy-to-vercel">Deploy</a>
+</p>
 
-A mobile-first Svelte PWA for live, local conversation transcripts. Choose a language, download its pack and wait for **Ready offline**. Press **Start recording**, keep the app in the foreground and press **Stop recording** to finalize. Open History to search, copy, export timestamped UTF-8 text or delete a transcript.
+<p align="center">
+  <img src="docs/download.png" width="30%" alt="Select a language and download the English pack">
+  <img src="docs/listening.png" width="30%" alt="Live speech recognition with a waveform and timestamp">
+  <img src="docs/transcript.png" width="30%" alt="Saved transcript with copy and text export controls">
+</p>
 
-## Local preview
+Kuule is an installable web app for transcribing conversations on a phone or computer. Download a language pack once, then record in airplane mode. Search your transcripts, copy the words or export a timestamped text file. No account or API key is required.
 
-Use Node 24.2+ and npm.
+## Record a conversation
+
+1. Open Kuule over HTTPS. To install it on iPhone, choose **Share → Add to Home Screen** in Safari. In Chrome on Android, choose **Install app** or **Add to Home screen**.
+2. Open the installed app, select the spoken language and tap **Download**. Wait for **Ready offline**. To verify, close and reopen Kuule in airplane mode.
+3. Tap **Start recording**, allow microphone access and keep Kuule in the foreground. Tap **Stop recording** to finish the transcript.
+4. Open **History** to search, copy, export or delete a conversation.
+
+Choose one language per conversation. Kuule does not identify speakers. Locking the screen or switching apps may interrupt capture and lose unfinished words.
+
+## Languages
+
+[The TinyASR catalog](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84/models) covers 75 languages and script variants. Kuule offers **94 selections across 37 packs**, including Arabic dialects, both Chinese scripts and Japanese kana modes. Languages in the same pack share a download.
+
+<details>
+<summary>Browse languages and writing systems</summary>
+
+- **A–D** · Afrikaans, Albanian, Amharic, Arabic (standard and 11 dialects), Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian, Bulgarian, Burmese, Cantonese, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch
+- **E–K** · English, Estonian, Finnish, French, Georgian, German, Greek, Gujarati, Hebrew, Hindi (mixed or Devanagari), Hungarian, Icelandic, Indonesian, Italian, Japanese (standard, Hiragana and Katakana), Kannada, Kazakh, Khmer, Korean, Kurdish (Kurmanji and Sorani), Kyrgyz
+- **L–R** · Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi (mixed or Devanagari), Mongolian, Norwegian (Bokmål and Nynorsk), Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian
+- **S–Z** · Serbian (Cyrillic and Latin), Sinhala, Slovak, Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek (Latin, Latin with Russian and Cyrillic), Vietnamese
+
+See the [picker labels](src/lib/languages.js) and [pack sizes, language IDs and checksums](src/lib/packs.json).
+
+</details>
+
+## Privacy and storage
+
+Kuule processes microphone audio in memory and discards it after recognition. It stores completed phrases in this browser’s IndexedDB. History has no cloud sync or app-level encryption. **Export important transcripts** before clearing site data, changing domains or moving devices. Browsers can evict stored data, and an installed app may have separate storage.
+
+The host serves the app, the shared voice detector and two packs covering English, Russian, Ukrainian, Hungarian, Finnish and Estonian. Other packs download directly from a pinned TinyASR revision on GitHub when requested. The download host can see the requested pack and network metadata. Kuule sends neither audio nor transcripts with these requests.
+
+## Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flipstick-turtleback%2Fkuule)
+
+To deploy your own fork, import it in Vercel and leave the repository root selected. [vercel.json](vercel.json) configures Vite, `npm ci`, `npm run build` and the static output directory `dist/`. No environment variables, functions or database are needed.
+
+Open the production HTTPS URL and test a pack in airplane mode. Use a stable domain for regular recording. Preview URLs have separate storage.
+
+For other static hosts, serve all of `dist/` over HTTPS at the root or a subdirectory ending in `/`. Preserve the compressed bytes of `models/*.bin` without setting `Content-Encoding: gzip`. The worker decompresses them itself.
+
+## Technical specifications
+
+| Component | Implementation |
+| --- | --- |
+| App | Svelte 5, Vite 8, installable PWA |
+| Input | Live microphone, 16 kHz mono Float32 PCM via AudioWorklet |
+| Recognition | TinyASR in a single WebAssembly worker, Silero voice activity detection |
+| Downloads | 30.1–39.7 MB per pack plus a shared 1.94 MB detector |
+| Offline storage | Service worker for the app, Cache Storage for resumable 2 MiB model chunks, SHA-256 verification |
+| Output | Searchable local history, plain text copy, UTF-8 `.txt` with elapsed timestamps such as `[00:04]` |
+| Browser | HTTPS or localhost, microphone permission, WebAssembly SIMD, AudioWorklet, DecompressionStream, service workers, Cache Storage and IndexedDB |
+
+## Develop and test
+
+Use Node.js 26 and npm. Node.js 24 is also supported.
 
 ```sh
 npm ci
-npm run build
-npm start
+npm run dev
 ```
 
-Open the localhost URL printed by Vite. Development mode (`npm run dev`) skips the offline service worker.
+Development mode skips the service worker. For offline testing, run `npm run build` followed by `npm start` and open the localhost URL.
 
-## Phone installation
+```sh
+npx playwright install chromium
+npm run check
+```
 
-Serve the contents of `dist/` on a static HTTPS origin. Keep the model files as binary downloads without automatic gzip decoding. The app can run under a subdirectory with a trailing slash. On iPhone, use Safari → Share → Add to Home Screen. On Android, use Chrome's Install app menu. Launch the installed copy before downloading a language, since its storage may differ from the browser's. Verify by closing and reopening in airplane mode.
+The check builds Kuule and runs Chromium with a simulated microphone using [Lausu’s English sample](test/english.wav). It checks offline recognition, search, export, deletion, language switching and microphone denial. Set `CHROMIUM_PATH` to use an installed Chromium executable.
 
-English, Russian and Ukrainian share a 33.4 MB pack. Finnish, Hungarian and Estonian share a 37.8 MB pack. Both use a shared 1.94 MB voice activity detector. Select one language per conversation. No automatic speaker labels. A screen wake lock is requested when available. Backgrounding or locking the phone may interrupt microphone capture.
+- `TEST_REMOTE=1 npm test` also downloads French and switches to German offline.
+- `SHOTS=1 npm test` refreshes the README screenshots from the production build.
+- `npm run test:models -- ../tinyasr/models` verifies every pack and opens each recognition mode using a local TinyASR checkout. This checks compatibility, not recognition accuracy.
 
-Audio goes from an AudioWorklet to a local WebAssembly worker and is discarded after processing. Committed phrases are saved in IndexedDB. Unfinished words can be lost on interruption. History is local to this browser profile and origin, with no account, sync or app-level encryption. Clearing site data or device storage eviction can erase it. Export important conversations.
+To host another pack yourself, copy its matching compressed file into `public/models/`, changing only the suffix from `.tzf.gz` to `.tzf.bin`. Rebuild to verify the checksum and use the local copy. Standard builds work without a TinyASR checkout.
 
-## Browser test
+## Credits
 
-After building, run `npx playwright install chromium` and `npm test`. Set CHROMIUM_PATH to use a local Chromium executable instead. The test serves the production build on loopback, uses Lausu's recorded English sample as a simulated microphone, and verifies offline startup, recognition, history, text export, deletion, a second language pack and microphone denial. It does not exercise a physical phone.
-
-See [third-party notices](public/licences/NOTICE.txt) and the original [import plan](IMPORT-PLAN.md).
+[TinyASR](https://github.com/dkaraush/tinyasr) supplies the recognition engine and models. [Silero VAD](https://github.com/snakers4/silero-vad) detects speech. [Lausu](https://github.com/lipstick-turtleback/lausu) contributed the visual components, icons, offline patterns and test audio. The typeface is Familjen Grotesk. See [third-party notices and licenses](public/licences/NOTICE.txt).

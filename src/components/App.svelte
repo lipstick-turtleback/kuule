@@ -1,7 +1,8 @@
 <script>
   import { onMount, tick } from "svelte";
   import Shore from "./Shore.svelte";
-  import { capture, prepare, missing, languages } from "../lib/recorder.js";
+  import { capture, prepare, missing } from "../lib/recorder.js";
+  import { languages } from "../lib/languages.js";
   import {
     historyStore,
     time,
@@ -119,7 +120,7 @@
     }
   }
   function display(words) {
-    return words.map((w) => w.text).join(" ");
+    return words.map((w, i) => (i && !w.join ? " " : "") + w.text).join("");
   }
   async function events(list, done) {
     let changed = false;
@@ -282,7 +283,10 @@
           check();
         }}
       >
-        {#each Object.entries(languages) as [id, name]}<option value={id}>
+        {#each Object.entries(languages) as [id, name]}<option
+            dir="auto"
+            value={id}
+          >
             {name}
           </option>{/each}
       </select>
@@ -323,7 +327,7 @@
                   {date(item.id)} · {languages[item.lang]} · {time(
                     item.duration,
                   )}
-                </small><b>{textOf(item).slice(0, 125)}</b>
+                </small><b dir="auto">{textOf(item).slice(0, 125)}</b>
               </span>{@render icon("next")}
             </button>
           {:else}<p class="card">No matching transcripts.</p>{/each}
@@ -355,9 +359,14 @@
           </div>
           <div class="words" bind:this={scrollArea}>
             {#each entry.lines as line}
-              <div><small>{time(line.start)}</small> {line.text}</div>
+              <div dir="auto">
+                <small>{time(line.start)}</small>
+                {line.text}
+              </div>
             {/each}
-            {#if partial}<p>{partial}</p>{:else if !entry.lines.length}<p>
+            {#if partial}<p dir="auto">
+                {partial}
+              </p>{:else if !entry.lines.length}<p>
                 Your words will appear here.
               </p>{/if}
           </div>
@@ -447,6 +456,18 @@
                   Download your language inside the installed app.
                 </p>
               </details>{/if}
+            <details>
+              <summary>About Kuule</summary>
+              <p>
+                Kuule uses <a href="https://github.com/dkaraush/tinyasr">
+                  TinyASR
+                </a> for offline transcription in 75 languages and script variants.
+                Choose one language per conversation. Some packs download from GitHub.
+                Audio stays on this device. Export important transcripts before clearing
+                site data.
+              </p>
+              <a href="./licences/NOTICE.txt">Third-party notices</a>
+            </details>
           {/if}
         </div>
       </div>

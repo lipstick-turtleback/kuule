@@ -25,8 +25,15 @@ try {
   const click = (name) => page.getByRole("button", { name }).click();
   await page.goto(server.resolvedUrls.local[0]);
   await page.getByText(/Download English/).waitFor();
-  if (process.env.SHOTS) await page.waitForTimeout(1000);
-  if (process.env.SHOTS) await page.screenshot({ path: "/tmp/kuule.png" });
+  assert.equal(await page.locator("option").count(), 94);
+  const shot = async (name) => {
+    if (process.env.SHOTS)
+      await page.screenshot({
+        path: "docs/" + name + ".png",
+        animations: "disabled",
+      });
+  };
+  await shot("download");
   await click(/Download English/);
   await page.getByText(/Ready offline/).waitFor();
   await context.setOffline(true);
@@ -35,6 +42,7 @@ try {
   await click("Start recording");
   await page.getByText(/hello/i).waitFor();
   await page.waitForTimeout(3300);
+  await shot("listening");
   await click("Stop recording");
   await page.getByText("Export .txt").waitFor();
   await page.getByText(/Saved to history/).waitFor();
@@ -44,6 +52,7 @@ try {
     ),
     true,
   );
+  await shot("transcript");
   await page.reload();
   await click("History");
   await page.getByRole("searchbox").fill("hugh");
@@ -58,6 +67,17 @@ try {
   await page.getByText("No transcripts yet").waitFor();
   await click("New conversation");
   await context.setOffline(false);
+  if (process.env.TEST_REMOTE) {
+    await page.locator("select").selectOption("fr");
+    await click(/Download Français/);
+    await page.getByText(/Ready offline.*Français/).waitFor({ timeout: 90000 });
+    await context.setOffline(true);
+    await page.locator("select").selectOption("de");
+    await page.getByText(/Ready offline.*Deutsch/).waitFor();
+    await page.reload();
+    await page.getByText(/Ready offline.*Deutsch/).waitFor();
+    await context.setOffline(false);
+  }
   await page.locator("select").selectOption("fi");
   await click(/Download Suomi/);
   await page.getByText(/Ready offline/).waitFor();

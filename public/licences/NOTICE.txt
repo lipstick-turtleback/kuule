@@ -1,6 +1,8 @@
 Kuule uses TinyASR (https://github.com/dkaraush/tinyasr), Apache 2.0.
 The worker adapts the TinyASR demo for single-threaded operation and offline model loading.
-The compressed models are unchanged, with the .gz suffix replaced by .bin.
+The language catalog adapts TinyASR's web demo at revision
+c2e03f26442ab2e4b9e14c3919a85eede2f86d84. The compressed model bytes are
+unchanged. Locally hosted models use .bin in place of .gz.
 TinyASR training data primarily comes from YODAS v3 (ESPnet, CC BY 3.0).
 See https://huggingface.co/datasets/espnet/yodas3 for per-source attribution.
 Silero VAD (https://github.com/snakers4/silero-vad) is MIT licensed.

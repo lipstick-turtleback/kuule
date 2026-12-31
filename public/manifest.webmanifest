@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Kuule – Offline transcripts",
   "short_name": "Kuule",
-  "description": "Transcribe conversations on your device.",
+  "description": "Offline speech-to-text in 75 languages and script variants with TinyASR. Transcribe live, search local history and export timestamped text.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
