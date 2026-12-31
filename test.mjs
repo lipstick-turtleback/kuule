@@ -23,7 +23,13 @@ try {
   page.on("console", (m) => console.log(m.text()));
   page.on("pageerror", console.error);
   const click = (name) => page.getByRole("button", { name }).click();
-  await page.goto(server.resolvedUrls.local[0]);
+  const base = server.resolvedUrls.local[0];
+  const downloads = [];
+  context.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.includes("/models/")) downloads.push(url.href);
+  });
+  await page.goto(base);
   await page.getByText(/Download English/).waitFor();
   assert.equal(await page.locator("option").count(), 94);
   const shot = async (name) => {
@@ -34,6 +40,7 @@ try {
       });
   };
   await shot("download");
+  assert.deepEqual(downloads, []);
   await click(/Download English/);
   await page.getByText(/Ready offline/).waitFor();
   await context.setOffline(true);
@@ -67,23 +74,31 @@ try {
   await page.getByText("No transcripts yet").waitFor();
   await click("New conversation");
   await context.setOffline(false);
-  if (process.env.TEST_REMOTE) {
-    await page.locator("select").selectOption("fr");
-    await click(/Download Français/);
-    await page.getByText(/Ready offline.*Français/).waitFor({ timeout: 90000 });
-    await context.setOffline(true);
-    await page.locator("select").selectOption("de");
-    await page.getByText(/Ready offline.*Deutsch/).waitFor();
-    await page.reload();
-    await page.getByText(/Ready offline.*Deutsch/).waitFor();
-    await context.setOffline(false);
-  }
+
+  await page.locator("select").selectOption("fr");
+  await click(/Download Français/);
+  await page.getByText(/Ready offline.*Français/).waitFor({ timeout: 90000 });
+  await context.setOffline(true);
+  await page.locator("select").selectOption("de");
+  await page.getByText(/Ready offline.*Deutsch/).waitFor();
+  await page.reload();
+  await page.getByText(/Ready offline.*Deutsch/).waitFor();
+  await context.setOffline(false);
   await page.locator("select").selectOption("fi");
   await click(/Download Suomi/);
   await page.getByText(/Ready offline/).waitFor();
   await context.setOffline(true);
   await page.reload();
   await page.getByText(/Ready offline.*Suomi/).waitFor();
+  assert.deepEqual(
+    downloads.sort(),
+    [
+      "en-ru-uk.tzf.bin",
+      "fr-de.tzf.bin",
+      "hu-fi-et.tzf.bin",
+      "silero_vad.onnx.bin",
+    ].map((name) => base + "models/" + name),
+  );
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = () =>
       Promise.reject(new DOMException("Denied", "NotAllowedError"));

@@ -1,6 +1,8 @@
 import { openStore, namesIn, kept, download, read } from "./store.js";
 const filesFor = (lang) =>
-  __MODELS__.filter((file) => !file.langs || file.langs.includes(lang));
+  __MODELS__.filter(
+    (file) => file.name === "silero_vad.onnx.bin" || file.langs.includes(lang),
+  );
 export async function missing(lang) {
   const names = await namesIn(await openStore());
   return filesFor(lang).reduce((n, f) => n + f.size - kept(names, f), 0);

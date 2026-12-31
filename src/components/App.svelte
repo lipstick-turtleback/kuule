@@ -462,9 +462,9 @@
                 Kuule uses <a href="https://github.com/dkaraush/tinyasr">
                   TinyASR
                 </a> for offline transcription in 75 languages and script variants.
-                Choose one language per conversation. Some packs download from GitHub.
-                Audio stays on this device. Export important transcripts before clearing
-                site data.
+                Choose one language per conversation. All models download directly
+                from this site. Audio stays on this device. Export important transcripts
+                before clearing site data.
               </p>
               <a href="./licences/NOTICE.txt">Third-party notices</a>
             </details>

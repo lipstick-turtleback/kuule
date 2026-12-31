@@ -1,6 +1,6 @@
-// Exercise the shipped worker with a local TinyASR checkout, without a network or microphone.
+// Exercise the shipped worker with the bundled models, without a network or microphone.
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+
 import { runInNewContext } from "node:vm";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
@@ -13,14 +13,10 @@ const worker = readFileSync("public/asr.js", "utf8");
 const wasm = readFileSync("public/tinyasr.wasm");
 const vad = new Blob([readFileSync("public/models/silero_vad.onnx.bin")]);
 for (const pack of packs) {
-  const bytes = readFileSync(
-    join(
-      process.argv[2] ?? "../tinyasr/models",
-      pack.name.replace(/\.bin$/, ".gz"),
-    ),
-  );
+  const bytes = readFileSync("public/models/" + pack.name);
   assert.equal(bytes.length, pack.size);
   assert.equal(createHash("sha256").update(bytes).digest("hex"), pack.hash);
+  if (!pack.langs.length) continue;
   const self = {};
   runInNewContext(worker, {
     self,

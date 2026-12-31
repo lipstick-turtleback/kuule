@@ -50,13 +50,15 @@ See the [picker labels](src/lib/languages.js) and [pack sizes, language IDs and 
 
 Kuule processes microphone audio in memory and discards it after recognition. It stores completed phrases in this browser’s IndexedDB. History has no cloud sync or app-level encryption. **Export important transcripts** before clearing site data, changing domains or moving devices. Browsers can evict stored data, and an installed app may have separate storage.
 
-The host serves the app, the shared voice detector and two packs covering English, Russian, Ukrainian, Hungarian, Finnish and Estonian. Other packs download directly from a pinned TinyASR revision on GitHub when requested. The download host can see the requested pack and network metadata. Kuule sends neither audio nor transcripts with these requests.
+All 41 model files are [stored in this repository](public/models) and served from the same origin as Kuule. The browser only requests the selected speech pack and the shared voice detector. The host can see the requested filenames and network metadata. Audio and transcripts stay on the device.
 
 ## Deploy to Vercel
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Flipstick-turtleback%2Fkuule)
 
-To deploy your own fork, import it in Vercel and leave the repository root selected. [vercel.json](vercel.json) configures Vite, `npm ci`, `npm run build` and the static output directory `dist/`. No environment variables, functions or database are needed.
+**Use Vercel’s Git integration.** Push the repository to GitHub, import it in Vercel and leave the repository root selected. The models total 1.36 GB, which exceeds the [CLI source upload limits](https://vercel.com/docs/limits#static-file-uploads) for Hobby and Pro. Git deployments build directly from the repository.
+
+[vercel.json](vercel.json) configures Vite, `npm ci`, `npm run build` and the static output directory `dist/`. No environment variables, functions or database are needed.
 
 Open the production HTTPS URL and test a pack in airplane mode. Use a stable domain for regular recording. Preview URLs have separate storage.
 
@@ -92,11 +94,15 @@ npm run check
 
 The check builds Kuule and runs Chromium with a simulated microphone using [Lausu’s English sample](test/english.wav). It checks offline recognition, search, export, deletion, language switching and microphone denial. Set `CHROMIUM_PATH` to use an installed Chromium executable.
 
-- `TEST_REMOTE=1 npm test` also downloads French and switches to German offline.
+- The browser test checks that all requested models come from the preview server and that French and German share a single download.
 - `SHOTS=1 npm test` refreshes the README screenshots from the production build.
-- `npm run test:models -- ../tinyasr/models` verifies every pack and opens each recognition mode using a local TinyASR checkout. This checks compatibility, not recognition accuracy.
+- `npm run test:models` verifies all 41 bundled files and opens each of the 94 recognition modes. This checks compatibility, not recognition accuracy.
 
-To host another pack yourself, copy its matching compressed file into `public/models/`, changing only the suffix from `.tzf.gz` to `.tzf.bin`. Rebuild to verify the checksum and use the local copy. Standard builds work without a TinyASR checkout.
+### Model inventory
+
+The [catalog](src/lib/packs.json) maps language IDs to 37 speech packs. The remaining files are the shared Silero detector, the alternate English/Persian pack, TinyLID and TinyPar. Kuule uses the dedicated Persian model. The alternate pack, language identification and paragraph formatting models are available on the host but unused by the current UI.
+
+Model files retain their original compressed bytes with the final `.gz` suffix changed to `.bin`. The build verifies each size and SHA-256 digest before copying the files to `dist/models/`. The service worker excludes this directory from the initial app download.
 
 ## Credits
 

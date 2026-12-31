@@ -233,5 +233,29 @@
     "size": 35834382,
     "hash": "acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791",
     "langs": ["bn"]
+  },
+  {
+    "name": "en-fa.tzf.bin",
+    "size": 30111631,
+    "hash": "026ec5da9f9eede7619f2c18e1fe2766a389dd6368f998572d2edc7cb9e36411",
+    "langs": []
+  },
+  {
+    "name": "silero_vad.onnx.bin",
+    "size": 1936861,
+    "hash": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+    "langs": []
+  },
+  {
+    "name": "tinylid.bin.bin",
+    "size": 3878012,
+    "hash": "3c5a84e8ef21c8245f07a9fe1f3ea2c0bf1366b2a2db7ecc26668d491ecf8e79",
+    "langs": []
+  },
+  {
+    "name": "tinypar.tpar.bin",
+    "size": 714848,
+    "hash": "e8b35212b43fd673de7fd86ced813fe44a2b126132a52b1c394d227e04917f4c",
+    "langs": []
   }
 ]
