@@ -1,0 +1,10 @@
+Kuule uses TinyASR (https://github.com/dkaraush/tinyasr), Apache 2.0.
+The worker adapts the TinyASR demo for single-threaded operation and offline model loading.
+The compressed models are unchanged, with the .gz suffix replaced by .bin.
+TinyASR training data primarily comes from YODAS v3 (ESPnet, CC BY 3.0).
+See https://huggingface.co/datasets/espnet/yodas3 for per-source attribution.
+Silero VAD (https://github.com/snakers4/silero-vad) is MIT licensed.
+Lausu (https://github.com/lipstick-turtleback/lausu) supplied the visual components,
+icons, download code, PWA patterns and English test sample under the MIT license.
+Familjen Grotesk is distributed under the SIL Open Font License.
+See the accompanying license files.

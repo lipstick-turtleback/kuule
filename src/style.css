@@ -1,0 +1,362 @@
+/* What every part of the page shares; the rest is in the components. */
+:root {
+  color-scheme: light dark;
+  --sky: light-dark(#eaf0f4, #0b1722);
+  --lake: light-dark(#cfdde6, #122838);
+  --panel: light-dark(#fff, #183143);
+  --ink: light-dark(#14283a, #e9f1f6);
+  --muted: light-dark(#47596a, #a3b6c4);
+  --line: light-dark(#b9c9d4, #30495a);
+  --bar: light-dark(#8fa5b5, #55707f);
+  --amber: light-dark(#d9771a, #f7a441);
+  --soft: light-dark(#fbe7cf, #3d2c18);
+  --soft-ink: light-dark(#7a3e00, #fbc98a);
+  --button: light-dark(#14283a, #f7a441);
+  --button-ink: light-dark(#fff, #14202b);
+  --round-small: 12px;
+  --round: 16px;
+  --round-big: 24px;
+  --width: 960px; /* Of what is on the page, without its margins. */
+  --side: 20px; /* The page's margin. */
+  --bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+}
+* {
+  box-sizing: border-box;
+}
+/* For screen readers. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font:
+    17px/1.45 "Familjen Grotesk Variable",
+    system-ui,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--button);
+  caret-color: var(--amber);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.25rem;
+}
+p {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+}
+p:empty {
+  display: none;
+}
+p.strong {
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-variant-numeric: tabular-nums;
+}
+small,
+.small {
+  font-size: 0.9rem;
+}
+small {
+  color: var(--muted);
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+code {
+  font:
+    0.85em/1.6 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.card {
+  padding: 14px 16px;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--round-small);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button.main,
+.button.main {
+  background: var(--button);
+  color: var(--button-ink);
+}
+button.big,
+.button.big {
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: var(--round);
+  font-size: 1.06rem;
+}
+button.outline {
+  border: 2px solid currentColor;
+  background: none;
+}
+button.thin {
+  border: 1.5px solid var(--line);
+  background: none;
+}
+button.plain {
+  padding-inline: 4px;
+  background: none;
+}
+button.link {
+  padding-inline: 4px;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button.round,
+.button.round {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+button.play {
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--soft-ink);
+}
+button.play.playing {
+  background: var(--amber);
+  color: light-dark(#fff, #14202b);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+textarea,
+select,
+input:not([type="checkbox"], [type="radio"]) {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--round-small);
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+}
+::placeholder {
+  color: var(--muted);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.scroll {
+  overflow-x: auto;
+}
+
+/* Everything on the page lines up with the same two edges. */
+.column,
+.lake {
+  padding-inline: max(var(--side), calc((100% - var(--width)) / 2));
+}
+.lake {
+  padding-bottom: var(--bottom);
+  background: var(--lake);
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section h2 {
+  margin-bottom: 4px;
+}
+
+/* One panel with a line between its items. */
+.group {
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+.group > * + * {
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 0;
+  text-align: left;
+  text-decoration: none;
+}
+.item b,
+.item small {
+  display: block;
+  line-height: 1.4;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  transition: rotate 0.2s;
+}
+details[open] summary svg {
+  rotate: 180deg;
+}
+.unfolded {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+:is(a, button, summary).item:focus-visible {
+  border-radius: var(--round);
+  outline-offset: -3px;
+}
+
+/* Only where there is a pointer: on a phone a tap would leave it on. */
+@media (hover: hover) {
+  :is(button, .button):not(.main, .play, .link, .plain, :disabled):hover,
+  :is(a, summary).item:hover {
+    background: color-mix(in srgb, var(--bar) 22%, var(--panel));
+  }
+  :is(button, .button).main:not(:disabled):hover {
+    background: color-mix(in srgb, var(--button) 88%, var(--sky));
+  }
+  button.play:not(.playing, :disabled):hover {
+    background: color-mix(in srgb, var(--amber) 30%, var(--soft));
+  }
+  :is(button.link, button.plain):not(:disabled):hover {
+    color: var(--soft-ink);
+  }
+}
+
+/* Small movements that show what happened, for those who like them. */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .button,
+  .item {
+    transition:
+      background-color 0.15s,
+      opacity 0.2s,
+      scale 0.15s;
+  }
+  button:not(.item, :disabled):active,
+  .button:not(.item):active {
+    scale: 0.96;
+  }
+  .rise {
+    animation: rise 0.45s ease-out backwards;
+  }
+  .fade {
+    animation: rise 0.25s ease-out;
+  }
+  .pop {
+    animation: pop 0.18s ease-out;
+  }
+}
+.fade {
+  display: inline-block;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --side: 40px;
+  }
+  /* What a panel is about on the left, the panel itself on the right. */
+  section {
+    flex-direction: row;
+    align-items: start;
+    gap: 48px;
+  }
+  section > :first-child {
+    flex: 0 0 260px;
+  }
+  section > .group {
+    flex: 1;
+    min-width: 0;
+  }
+}
