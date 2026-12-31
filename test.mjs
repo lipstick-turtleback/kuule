@@ -31,7 +31,13 @@ try {
   });
   await page.goto(base);
   await page.getByText(/Download English/).waitFor();
-  assert.equal(await page.locator("option").count(), 94);
+  const labels = await page.locator("option").allTextContents();
+  assert.equal(labels.length, 94);
+  assert.equal(new Set(labels).size, labels.length);
+  assert.deepEqual(
+    labels,
+    labels.toSorted((a, b) => a.localeCompare(b, "en")),
+  );
   const shot = async (name) => {
     if (process.env.SHOTS)
       await page.screenshot({
@@ -75,21 +81,21 @@ try {
   await click("New conversation");
   await context.setOffline(false);
 
-  await page.locator("select").selectOption("fr");
-  await click(/Download Français/);
-  await page.getByText(/Ready offline.*Français/).waitFor({ timeout: 90000 });
+  await page.locator("select").selectOption({ label: "French" });
+  await click(/Download French/);
+  await page.getByText(/Ready offline.*French/).waitFor({ timeout: 90000 });
   await context.setOffline(true);
-  await page.locator("select").selectOption("de");
-  await page.getByText(/Ready offline.*Deutsch/).waitFor();
+  await page.locator("select").selectOption({ label: "German" });
+  await page.getByText(/Ready offline.*German/).waitFor();
   await page.reload();
-  await page.getByText(/Ready offline.*Deutsch/).waitFor();
+  await page.getByText(/Ready offline.*German/).waitFor();
   await context.setOffline(false);
-  await page.locator("select").selectOption("fi");
-  await click(/Download Suomi/);
+  await page.locator("select").selectOption({ label: "Finnish" });
+  await click(/Download Finnish/);
   await page.getByText(/Ready offline/).waitFor();
   await context.setOffline(true);
   await page.reload();
-  await page.getByText(/Ready offline.*Suomi/).waitFor();
+  await page.getByText(/Ready offline.*Finnish/).waitFor();
   assert.deepEqual(
     downloads.sort(),
     [
